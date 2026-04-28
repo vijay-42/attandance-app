@@ -14,17 +14,23 @@ const Leave = sequelize.define('Leave', {
     references: { model: User, key: 'id' },
   },
   type: {
-    type: DataTypes.ENUM('sick', 'casual', 'paid', 'unpaid', 'wfh'),
+    type: DataTypes.STRING(50),
     allowNull: false,
     defaultValue: 'casual',
+    validate: {
+      isIn: [['sick', 'casual', 'paid', 'unpaid', 'wfh']],
+    },
   },
   startDate: { type: DataTypes.DATEONLY, allowNull: false },
   endDate: { type: DataTypes.DATEONLY, allowNull: false },
   days: { type: DataTypes.INTEGER, allowNull: false },
   reason: { type: DataTypes.TEXT, allowNull: true },
   status: {
-    type: DataTypes.ENUM('pending', 'approved', 'rejected'),
+    type: DataTypes.STRING(50),
     defaultValue: 'pending',
+    validate: {
+      isIn: [['pending', 'approved', 'rejected']],
+    },
   },
   approvedBy: { type: DataTypes.UUID, allowNull: true },
   approvedAt: { type: DataTypes.DATE, allowNull: true },
