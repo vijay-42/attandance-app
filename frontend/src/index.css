@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Swiper pagination */
+.dashboard-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 1;
+  width: 8px;
+  height: 8px;
+  transition: all 0.3s;
+}
+.dashboard-swiper .swiper-pagination-bullet-active {
+  background: linear-gradient(135deg, #3b82f6, #a855f7);
+  width: 24px;
+  border-radius: 4px;
+}
